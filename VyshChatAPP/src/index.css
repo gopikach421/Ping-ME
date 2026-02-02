@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+:root {
+  /* Font */
+  font-family: 'Outfit', sans-serif;
+
+  /* LIGHT MODE (Pastel Palette) */
+  --color-canvas: #f2fce4;
+  /* Light Cream/Mint - Top color approx or 2nd color */
+  --color-surface: #ffffff;
+  --color-surface-hover: #eef7e2;
+  --color-border: #e2e8f0;
+
+  --color-primary: #9cd67e;
+  /* The Green */
+  --color-secondary: #ffb7b2;
+  /* The Pink */
+  --color-accent: #ffdac1;
+  /* The Cream/Peach */
+
+  --color-text-main: #4a5d45;
+  /* Dark Greenish Grey for contrast */
+  --color-text-muted: #8fa38d;
+
+  /* Cursor Colors */
+  /* Cursor Colors - High Contrast for visibility */
+  --cursor-ring: #4a5d45;
+  /* Dark Greenish Grey */
+  --cursor-dot: #4a5d45;
+  /* Dark Greenish Grey */
+
+  --color-primary-foreground: #ffffff;
+  /* White text on Green Button */
+}
+
+/* DARK MODE (Original Zinc Theme) */
+.dark {
+  --color-canvas: #09090b;
+  --color-surface: #18181b;
+  --color-surface-hover: #27272a;
+  --color-border: rgba(255, 255, 255, 0.1);
+
+  --color-primary: #ffffff;
+  --color-secondary: #a855f7;
+  /* Purple accent from before */
+  --color-accent: #3b82f6;
+  /* Blue accent */
+
+  --color-text-main: #fafafa;
+  --color-text-muted: #a1a1aa;
+
+  --cursor-ring: #ffffff;
+  --cursor-dot: #ffffff;
+
+  --color-primary-foreground: #000000;
+  /* Black text on White Button */
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-canvas);
+  color: var(--color-text-main);
+  transition: background-color 0.5s ease, color 0.5s ease;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* Utility Class for Grid */
+.subtle-grid {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+}
+
+.dark .subtle-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* Premium Glass Effect */
+.premium-glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.dark .premium-glass {
+  background: rgba(24, 24, 27, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
